@@ -5,22 +5,22 @@ using System.Text;
 
 namespace GcodeLibrary
 {
-    public class C : Word
+    public class XCoordinate : Word
     {
-        public C()
-        {
-            _word = WordType.A;
-            _address = -1;
-
-        }
-        public C(double angle)
+        public XCoordinate()
         {
             _word = WordType.X;
             _address = -1;
-            _value = angle;
 
         }
-        public double Angle
+        public XCoordinate(double coordinate)
+        {
+            _word = WordType.X;
+            _address = -1;
+            _value = coordinate;
+
+        }
+        public double Coordinate
         {
             get
             {

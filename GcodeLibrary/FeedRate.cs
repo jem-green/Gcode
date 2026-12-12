@@ -5,9 +5,9 @@ using System.Text;
 
 namespace GcodeLibrary
 {
-    public class F : Word
+    public class FeedRate : Word
     {
-        public F()
+        public FeedRate()
         {
             _word = WordType.F;
             _address = -1;

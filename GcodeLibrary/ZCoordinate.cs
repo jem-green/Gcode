@@ -5,23 +5,22 @@ using System.Text;
 
 namespace GcodeLibrary
 {
-    public class R : Word
+    public class ZCoordinate : Word
     {
-        public R()
+        public ZCoordinate()
         {
-            // Radius
-            _word = WordType.R;
+            _word = WordType.Z;
             _address = -1;
 
         }
-        public R(double radius)
+        public ZCoordinate(double coordinate)
         {
-            _word = WordType.R;
+            _word = WordType.Z;
             _address = -1;
-            _value = radius;
+            _value = coordinate;
 
         }
-        public double Radius
+        public double Coordinate
         {
             get
             {

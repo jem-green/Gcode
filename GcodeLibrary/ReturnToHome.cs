@@ -5,7 +5,7 @@ using ShapeLibrary;
 
 namespace GcodeLibrary
 {
-    class ReturnToHome : Code
+    public class ReturnToHome : Code
     {
         public ReturnToHome(Point from, Point to) // G28
         {
@@ -14,15 +14,15 @@ namespace GcodeLibrary
             _parameters = new Dictionary<WordType, Word>();
             if (from.X != to.X)
             {
-                _parameters.Add(WordType.X, new X(to.X));
+                _parameters.Add(WordType.X, new XCoordinate(to.X));
             }
             if (from.Y != to.Y)
             {
-                _parameters.Add(WordType.Y, new Y(to.Y));
+                _parameters.Add(WordType.Y, new YCoordinate(to.Y));
             }
             if (from.Z != to.Z)
             {
-                _parameters.Add(WordType.Z, new Z(to.Z));
+                _parameters.Add(WordType.Z, new ZCoordinate(to.Z));
             }
         }
 

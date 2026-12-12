@@ -67,15 +67,15 @@ namespace GcodeConsole
         #endregion
         #region Methods
 
-        public Gcode FromXML()
+        public GcodeDocument FromXML()
         {
             return(FromXML(filename, path));
         }
 
-        public Gcode FromXML(string filename, string path)
+        public GcodeDocument FromXML(string filename, string path)
         {
             Debug.WriteLine("In FromXML()");
-            Gcode clean = null;
+            GcodeDocument clean = null;
 
             try
             {
@@ -134,7 +134,7 @@ namespace GcodeConsole
                                                 {
                                                     stack.Push(current);
                                                     current = element;
-													clean = new Gcode();
+													clean = new GcodeDocument();
                                                     break;
                                                 }
                                             #endregion

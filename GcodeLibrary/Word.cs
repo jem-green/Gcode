@@ -1,6 +1,6 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
 
 namespace GcodeLibrary
@@ -100,7 +100,7 @@ namespace GcodeLibrary
         public override string ToString()
         {
             StringBuilder word = new StringBuilder(_word.ToString());
-            word.Append(_value);
+            word.Append(_value.ToString("G", CultureInfo.InvariantCulture));
             return (word.ToString());
         }
 

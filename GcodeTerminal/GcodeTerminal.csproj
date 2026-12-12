@@ -2,19 +2,21 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <TargetFramework>net6.0</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\GcodeLibrary\GcodeLibrary.csproj" />
+    <ProjectReference Include="..\GcodeLibrary.Dxf\GcodeLibrary.Dxf.csproj" />
+    <ProjectReference Include="..\GcodeLibrary.Export\GcodeLibrary.Export.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <Reference Include="DXFLibrary">
-      <HintPath>..\ThirdParty\DXFLibrary\netcoreapp3.1\DXFLibrary.dll</HintPath>
+      <HintPath>..\ThirdParty\DXF\net6.0\DXFLibrary.dll</HintPath>
     </Reference>
     <Reference Include="ShapeLibrary">
-      <HintPath>..\ThirdParty\ShapeLibrary\ShapeLibrary.dll</HintPath>
+      <HintPath>..\ThirdParty\shape\net6.0\ShapeLibrary.dll</HintPath>
     </Reference>
   </ItemGroup>
 

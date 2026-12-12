@@ -5,26 +5,26 @@ using System.Text;
 
 namespace GcodeLibrary
 {
-    public class A : Word
+    public class SpindleSpeed : Word
     {
-        public A()
+        public SpindleSpeed()  // Speed
         {
-            _word = WordType.A;
+            _word = WordType.S;
             _address = -1;
-
         }
-        public A(double angle)
+
+        public SpindleSpeed(int speed)  // Parameter
         {
-            _word = WordType.A;
+            _word = WordType.S;
             _address = -1;
-            _value = angle;
-
+            _value = speed;
         }
-        public double Angle
+
+        public int Speed
         {
             get
             {
-                return ((double)_value);
+                return ((int)_value);
             }
             set
             {

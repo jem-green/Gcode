@@ -5,17 +5,17 @@ using System.Text;
 
 namespace GcodeLibrary
 {
-    public class Z : Word
+    public class YCoordinate : Word
     {
-        public Z()
+        public YCoordinate()
         {
-            _word = WordType.Z;
+            _word = WordType.Y;
             _address = -1;
 
         }
-        public Z(double coordinate)
+        public YCoordinate(double coordinate)
         {
-            _word = WordType.Z;
+            _word = WordType.Y;
             _address = -1;
             _value = coordinate;
 

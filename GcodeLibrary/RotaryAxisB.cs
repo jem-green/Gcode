@@ -5,26 +5,26 @@ using System.Text;
 
 namespace GcodeLibrary
 {
-    public class S : Word
+    public class RotaryAxisB : Word
     {
-        public S()  // Speed
+        public RotaryAxisB()
         {
-            _word = WordType.S;
+            _word = WordType.B;
             _address = -1;
-        }
 
-        public S(int speed)  // Parameter
+        }
+        public RotaryAxisB(double angle)
         {
-            _word = WordType.S;
+            _word = WordType.B;
             _address = -1;
-            _value = speed;
-        }
+            _value = angle;
 
-        public int Speed
+        }
+        public double Angle
         {
             get
             {
-                return ((int)_value);
+                return ((double)_value);
             }
             set
             {

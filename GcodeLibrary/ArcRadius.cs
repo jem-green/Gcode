@@ -5,22 +5,23 @@ using System.Text;
 
 namespace GcodeLibrary
 {
-    public class Y : Word
+    public class ArcRadius : Word
     {
-        public Y()
+        public ArcRadius()
         {
-            _word = WordType.Y;
+            // Radius
+            _word = WordType.R;
             _address = -1;
 
         }
-        public Y(double coordinate)
+        public ArcRadius(double radius)
         {
-            _word = WordType.Y;
+            _word = WordType.R;
             _address = -1;
-            _value = coordinate;
+            _value = radius;
 
         }
-        public double Coordinate
+        public double Radius
         {
             get
             {

@@ -5,15 +5,15 @@ using System.Text;
 
 namespace GcodeLibrary
 {
-    public class P : Word
+    public class ParameterWord : Word
     {
-        public P()  // Parameter
+        public ParameterWord()  // Parameter
         {
             _word = WordType.P;
             _address = -1;
         }
 
-        public P(int parameter)  // Parameter
+        public ParameterWord(int parameter)  // Parameter
         {
             _word = WordType.P;
             _address = -1;

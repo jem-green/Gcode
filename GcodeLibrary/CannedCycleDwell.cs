@@ -5,16 +5,16 @@ using System.Text;
 
 namespace GcodeLibrary
 {
-    public class O : Word
+    public class CannedCycleDwell : Word
     {
-        public O()  // dwell time in canned cycles
+        public CannedCycleDwell()  // dwell time in canned cycles
         {
             _word = WordType.O;
             _address = -1;
 
         }
 
-        public O(int dwell)  // dwell time in canned cycles
+        public CannedCycleDwell(int dwell)  // dwell time in canned cycles
         {
             _word = WordType.O;
             _address = -1;

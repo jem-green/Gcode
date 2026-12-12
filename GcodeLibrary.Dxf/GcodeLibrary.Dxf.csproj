@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\GcodeLibrary\GcodeLibrary.csproj" />
+    <Reference Include="DXFLibrary">
+      <HintPath>..\ThirdParty\DXF\net6.0\DXFLibrary.dll</HintPath>
+    </Reference>
+    <Reference Include="ShapeLibrary">
+      <HintPath>..\ThirdParty\shape\net6.0\ShapeLibrary.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

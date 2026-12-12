@@ -1,93 +1,63 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Runtime.InteropServices.ComTypes;
-using System.Text;
+﻿using System.Collections.Generic;
 using ShapeLibrary;
 
 namespace GcodeLibrary
 {
     public class LinearMove : Code
     {
-        #region Fields
-        
-        #endregion
-        #region Constructor
-
-        public LinearMove(Point from, Point to) // G1
+        public LinearMove(Point from, Point to)
+            : base(WordType.G, 1)
         {
-            _word = WordType.G;
-            _address = 1;
-            _parameters = new Dictionary<WordType, Word>();
-            if (from.X != to.X)
-            {
-                _parameters.Add(WordType.X, new X(to.X));
-            }
-            if (from.Y != to.Y)
-            {
-                _parameters.Add(WordType.Y, new Y(to.Y));
-            }
-            if (from.Z != to.Z)
-            {
-                _parameters.Add(WordType.Z, new Z(to.Z));
-            }
+            AddChangedCoordinates(from, to);
         }
 
-        public LinearMove(Line line) // G1
+        public LinearMove(Line line)
+            : this(line.From, line.To)
         {
-            _word = WordType.G;
-            _address = 1;
-            _parameters = new Dictionary<WordType, Word>();
-            if (line.From.X != line.To.X)
-            {
-                _parameters.Add(WordType.X, new X(line.To.X));
-            }
-            if (line.From.Y != line.To.Y)
-            {
-                _parameters.Add(WordType.Y, new Y(line.To.Y));
-            }
-            if (line.From.Z != line.To.Z)
-            {
-                _parameters.Add(WordType.Z, new Z(line.To.Z));
-            }
         }
-
-        #endregion
-        #region Properties
 
         public double X
         {
-            get
-            {
-                return (_parameters[WordType.X].Value);
-            }
-            set
-            {
-                _parameters[WordType.X].Value = value;
-            }
+            get => GetCoordinate(WordType.X);
+            set => SetCoordinate(new XCoordinate(value));
         }
+
         public double Y
         {
-            get
-            {
-                return (_parameters[WordType.Y].Value);
-            }
-            set
-            {
-                _parameters[WordType.Y].Value = value;
-            }
+            get => GetCoordinate(WordType.Y);
+            set => SetCoordinate(new YCoordinate(value));
         }
+
         public double Z
         {
-            get
+            get => GetCoordinate(WordType.Z);
+            set => SetCoordinate(new ZCoordinate(value));
+        }
+
+        private void AddChangedCoordinates(Point from, Point to)
+        {
+            if (from.X != to.X)
             {
-                return (_parameters[WordType.Z].Value);
+                AddParameter(new XCoordinate(to.X));
             }
-            set
+            if (from.Y != to.Y)
             {
-                _parameters[WordType.Z].Value = value;
+                AddParameter(new YCoordinate(to.Y));
+            }
+            if (from.Z != to.Z)
+            {
+                AddParameter(new ZCoordinate(to.Z));
             }
         }
-        #endregion
+
+        private double GetCoordinate(WordType wordType)
+        {
+            return _parameters.TryGetValue(wordType, out Word parameter) ? parameter.Value : 0;
+        }
+
+        private void SetCoordinate(Word coordinate)
+        {
+            AddParameter(coordinate);
+        }
     }
 }

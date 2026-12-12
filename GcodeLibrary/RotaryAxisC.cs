@@ -5,17 +5,17 @@ using System.Text;
 
 namespace GcodeLibrary
 {
-    public class B : Word
+    public class RotaryAxisC : Word
     {
-        public B()
+        public RotaryAxisC()
         {
-            _word = WordType.B;
+            _word = WordType.C;
             _address = -1;
 
         }
-        public B(double angle)
+        public RotaryAxisC(double angle)
         {
-            _word = WordType.X;
+            _word = WordType.C;
             _address = -1;
             _value = angle;
 

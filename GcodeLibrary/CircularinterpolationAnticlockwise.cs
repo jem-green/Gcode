@@ -6,21 +6,18 @@ using System.Text;
 
 namespace GcodeLibrary
 {
-    public class CircularInterpolationAnticlockwise : Word
+    public class CircularInterpolationAnticlockwise : Code
     {
-        public CircularInterpolationAnticlockwise() // G2
+        public CircularInterpolationAnticlockwise()
+            : base(WordType.G, 3)
         {
-            _word = WordType.G;
-            _address = 2;
-            _parameters = new Dictionary<WordType, Word>();
-            _parameters.Add(WordType.X, new X());
-            _parameters.Add(WordType.Y, new Y());
-            _parameters.Add(WordType.Z, new Z());
-            _parameters.Add(WordType.R, new R());
-
-            // could consider if any are optional or
-            // there should be at leaset one.
-
+            AddParameter(new XCoordinate());
+            AddParameter(new YCoordinate());
+            AddParameter(new ZCoordinate());
+            AddParameter(new Word(WordType.I));
+            AddParameter(new Word(WordType.J));
+            AddParameter(new Word(WordType.K));
+            AddParameter(new ArcRadius());
         }
     }
 }

@@ -5,6 +5,8 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\GcodeLibrary\GcodeLibrary.csproj" />
+    <ProjectReference Include="..\GcodeLibrary.Dxf\GcodeLibrary.Dxf.csproj" />
+    <ProjectReference Include="..\GcodeLibrary.Export\GcodeLibrary.Export.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="DXFLibrary">
